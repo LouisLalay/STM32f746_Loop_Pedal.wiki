@@ -17,3 +17,10 @@ On peut trouver la documentation du CODE à la [page suivante.](https://www.cirr
 Le composant communique avec la carte par SAI (Serial Audio Interface). Lorsque le CODEC enregistre, il remplit en permanence un buffer qu'il transmet sur la liaison série lorsqu'il est remplit. Il envoie également une interruption. Dans le code, on utilisera cette interruption pour cadencer les calculs. Pour la lecture, c'est le même principe : le CODEC vient lire en permanence un buffer.
 
 Afin de limiter l'utilisation du processeur, il est possible de configurer cet échange de donnée en DMA (Direct Memory Access). Le buffer va être rempli en permanence dans la mémoire de la carte sans nécessiter d'action de la part de la CPU (Central Processing Unit).
+
+## Architecture du projet
+
+Le projet se découpe en plusieurs taches :
+* Fonctions d'interruption générées par le remplissage du Buffer d'entrée
+* Tache d'enregistrement et de lecture sur la carte SD
+* Fonction d'affichage et gestion de la machine à état avec l'écran tactile
