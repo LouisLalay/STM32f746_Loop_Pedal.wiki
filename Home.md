@@ -40,6 +40,15 @@ On peut retrouver le Graphe d'état de la machine à états sur la [figure suiva
 
 _Les états intermédiaires servent à détecter le front montant de l'appui comme on le ferait pour un bouton poussoir_
 
+Un cycle typique d'utilisation de la pédale d'effet est le suivant : 
+*Etat 0 - Appui sur ON
+*Etat 1 - Appui sur R pour lancer l'enregistrement
+*Etat 2 - Appui sur R pour stopper l'enregistrement et lancer sa lecture
+*Etat 3 - Appui sur P pour faire pause 
+*Etat 1 - Appui sur P pour relancer la lecture de l'enregistrement
+*Etat 3 - Appui sur OFF pour écrire l'en-tête du fichier WAV et fermer le fichier
+*Etat 0 - Fichier WAV de la partie enregistrée disponible sur la carte SD
+
 ## Interruptions lors du remplissage du Buffer d'entrée
 Une interruption est générée lorsque le buffer et rempli à moitié, et une lorsqu'il est plein. Lorsque la fonction d'interruption de remplissage à moitié est appelée, on peut alors recopier la première moitié dans le buffer de sortie. Le buffer de sortie aura toujours une moitié de buffer de retard par rapport à l'entrée. On peut également décider de traiter les données avant de les envoyer sur la sortie. Il faut juste s'assurer de la faisabilité de l'opération, en fonction de la fréquence d'échantillonnage et du temps de calcul (la taille du buffer n'importe pas !).
 
