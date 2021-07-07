@@ -23,4 +23,8 @@ Afin de limiter l'utilisation du processeur, il est possible de configurer cet �
 Le projet se découpe en plusieurs taches :
 * Fonctions d'interruption générées par le remplissage du Buffer d'entrée
 * Tache d'enregistrement et de lecture sur la carte SD
-* Fonction d'affichage et gestion de la machine à état avec l'écran tactile
+* Fonction d'affichage et gestion de la machine à états avec l'écran tactile
+
+### Machine à Etats et Affichage
+
+On peut retrouver le Graphe d'état de la machine à états sur la ![figure suivante](https://github.com/LouisLalay/STM32f746_Loop_Pedal/blob/main/state_machine.pdf).
