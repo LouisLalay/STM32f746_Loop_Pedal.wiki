@@ -21,11 +21,13 @@ Afin de limiter l'utilisation du processeur, il est possible de configurer cet �
 # Architecture du projet
 
 Le projet se découpe en plusieurs taches :
+* Fonction d'affichage et gestion de la machine à états avec l'écran tactile
 * Fonctions d'interruption générées par le remplissage du Buffer d'entrée
 * Tache d'enregistrement et de lecture sur la carte SD
-* Fonction d'affichage et gestion de la machine à états avec l'écran tactile
 
 ## Machine à Etats et Affichage
+
+Cette tache gère l'affichage et la machine à état (variable globale) qui définit dans quel état se trouve le système. Elle est de priorité faible et se rafraîchit toutes les 20ms. 
 
 Pour utiliser cette "loop pedal", on utilise l'écran tactile intégré à la carte STM32. Les boutons sont des cercles dessinés à l'écran sur lesquels on peut appuyer. C'est grâce à ces boutons que l'on se balade entre les différents états.
 
@@ -37,3 +39,15 @@ On peut retrouver le Graphe d'état de la machine à états sur la [figure suiva
 
 _Les états intermédiaires servent à détecter le front montant de l'appui comme on le ferait pour un bouton poussoir_
 
+## Interruptions lors du remplissage du Buffer d'entrée
+Une interruption est générée lorsque le buffer et rempli à moitié, et une lorsqu'il est plein. Lorsque la fonction d'interruption de remplissage à moitié est appelée, on peut alors recopier la première moitié dans le buffer de sortie. Le buffer de sortie aura toujours une moitié de buffer de retard par rapport à l'entrée. On peut également décider de traiter les données avant de les envoyer sur la sortie. Il faut juste s'assurer de la faisabilité de l'opération, en fonction de la fréquence d'échantillonnage et du temps de calcul (la taille du buffer n'importe pas !).
+
+Les deux fonctions (remplissage à moitié et remplissage en entier) sont similaires. Ces fonctions utilisent une messagerie afin de réveiller la tache d'Enregistrement / Lecture sur la carte SD. On décide du message à envoyer suivant l'état du système.
+
+## Enregistrement / Lecture sur carte SD
+
+Cette tache est de priorité élevée. Elle est réveillée par les fonctions d'interruptions et change de fonctionnement en fonction du message reçu. Elle peut effectuer 4 actions : 
+1. Recopie de la première moitié du buffer d'entrée dans la première moitié du buffer de sortie
+2. Idem au premier mais pour la deuxième moitié du buffer
+3. Lecture d'une moitié de buffer dans la carte SD et addition avec la première moitié du buffer d'entrée. Recopie du résultat de l'addition dans le buffer de sortie
+4. Idem à l'état précédent mais pour la deuxième moitié du buffer
