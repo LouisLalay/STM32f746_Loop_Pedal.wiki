@@ -27,4 +27,9 @@ Le projet se découpe en plusieurs taches :
 
 ### Machine à Etats et Affichage
 
-On peut retrouver le Graphe d'état de la machine à états sur la [figure suivante](https://github.com/LouisLalay/STM32f746_Loop_Pedal/blob/main/state_machine.pdf).
+On peut retrouver le Graphe d'état de la machine à états sur la [figure suivante](https://github.com/LouisLalay/STM32f746_Loop_Pedal/blob/main/state_machine.pdf). La machine comprend 4 états principaux : 
+* O : Système éteint
+* 1 : L'entrée est envoyée directement sur la sortie
+* 2 : L'entrée est enregistrée dans la carte SD et envoyée sur la sortie
+* 3 : L'enregistrement est lu en boucle. L'entrée est envoyée sur la sortie.
+
