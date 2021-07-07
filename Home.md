@@ -27,4 +27,4 @@ Le projet se découpe en plusieurs taches :
 
 ### Machine à Etats et Affichage
 
-On peut retrouver le Graphe d'état de la machine à états sur la ![figure suivante](https://github.com/LouisLalay/STM32f746_Loop_Pedal/blob/main/state_machine.pdf).
+On peut retrouver le Graphe d'état de la machine à états sur la [figure suivante](https://github.com/LouisLalay/STM32f746_Loop_Pedal/blob/main/state_machine.pdf).
