@@ -27,9 +27,11 @@ Le projet se découpe en plusieurs taches :
 
 ### Machine à Etats et Affichage
 
+Pour utiliser cette "loop pedal", on utilise l'écran tactile intégré à la carte STM32. Les boutons sont des cercles dessinés à l'écran sur lesquels on peut appuyer. C'est grâce à ces boutons que l'on se balade entre les différents états.
+
 On peut retrouver le Graphe d'état de la machine à états sur la [figure suivante](https://github.com/LouisLalay/STM32f746_Loop_Pedal/blob/main/state_machine.pdf). La machine comprend 4 états principaux : 
-* O : Système éteint
-* 1 : L'entrée est envoyée directement sur la sortie
-* 2 : L'entrée est enregistrée dans la carte SD et envoyée sur la sortie
-* 3 : L'enregistrement est lu en boucle. L'entrée est envoyée sur la sortie.
+* O : Système éteint - Bouton ON affiché
+* 1 : L'entrée est envoyée directement sur la sortie - Boutons OFF, R et P affichés
+* 2 : L'entrée est enregistrée dans la carte SD et envoyée sur la sortie - Boutons OFF, R et P affichés
+* 3 : L'enregistrement est lu en boucle. L'entrée est envoyée sur la sortie - Boutons OFF, R et P affichés
 
